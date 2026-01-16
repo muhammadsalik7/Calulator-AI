@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./salik.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="calculator">
+
+        <div class="top">
+            <span>SIR SALIK</span>
+            <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        </div>
+
+        <input type="text" class="screen" readonly>
+
+        <div class="buttons">
+            <!-- Standard -->
+            <button class="op" onclick="press('AC', this)">AC</button>
+            <button class="op" onclick="press('DE', this)">DE</button>
+            <button class="op" onclick="press('(', this)">(</button>
+            <button class="op" onclick="press(')', this)">)</button>
+
+            <button onclick="press('7', this)">7</button>
+            <button onclick="press('8', this)">8</button>
+            <button onclick="press('9', this)">9</button>
+            <button class="op" onclick="press('/', this)">÷</button>
+
+            <button onclick="press('4', this)">4</button>
+            <button onclick="press('5', this)">5</button>
+            <button onclick="press('6', this)">6</button>
+            <button class="op" onclick="press('*', this)">×</button>
+
+            <button onclick="press('1', this)">1</button>
+            <button onclick="press('2', this)">2</button>
+            <button onclick="press('3', this)">3</button>
+            <button class="op" onclick="press('-', this)">−</button>
+
+            <button onclick="press('0', this)">0</button>
+            <button onclick="press('.', this)">.</button>
+            <button class="equal" onclick="press('=', this)">=</button>
+            <button class="op" onclick="press('+', this)">+</button>
+
+            <!-- Scientific -->
+            <button class="sci" onclick="pressFunc('sin(', this)">sin</button>
+            <button class="sci" onclick="pressFunc('cos(', this)">cos</button>
+            <button class="sci" onclick="pressFunc('tan(', this)">tan</button>
+            <button class="sci" onclick="pressFunc('Math.sqrt(', this)">√</button>
+
+            <button class="sci" onclick="pressFunc('Math.pow(', this)">x^y</button>
+            <button class="sci" onclick="pressFunc('Math.log(', this)">log</button>
+            <button class="sci" onclick="pressFunc('%', this)">%</button>
+        </div>
+
+        <!-- History -->
+        <div class="history">
+            <h3>History</h3>
+            <ul id="historyList"></ul>
+        </div>
+
+    </div>
+</div>
+<!-- Audio moved to body -->
+<audio id="clickSound" preload="auto">
+  <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
